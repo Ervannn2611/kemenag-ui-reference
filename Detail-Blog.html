@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detail Artikel - Kemenag TV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+        }
+        .dark .glassmorphism {
+            background: rgba(16, 34, 29, 0.8);
+        }
+        .line-clamp-2 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+        .line-clamp-3 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+       
+@media (max-width: 768px) {
+    
+  header.glassmorphism nav { 
+    display: none; 
+  }
+
+ .mobile-header-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 14px;   
+  }
+
+  /* CLASS INI SUDAH DIHAPUS DARI HTML, TAPI DIJAGA JIKA ADA ELEMEN LAIN YANG MENGGUNAKANNYA */
+  .mobile-search-container { 
+    width: 150px;       
+    flex-shrink: 0;
+    position: relative;
+
+    margin-left: 15px;   
+    margin-top: 5px;      
+  }
+
+  .search-icon-white .material-symbols-outlined {
+    color: #ffffff !important;
+  }
+
+  main {
+    padding-top: 100px !important;
+  }
+
+        .search-bar-custom {
+        background-color: rgba(16,185,129,0.7) !important;
+        color: white rgba(16,185,129,0.15);
+        border: none !important;
+        }
+
+        .search-bar-custom + span,
+        .search-bar-custom ~ .material-symbols-outlined {
+        color: white !important;
+        }
+
+        .search-bar-custom::placeholder {
+        color: #fff !important;
+        }
+        /* Hapus .search-icon-white .material-symbols-outlined (sudah ada di atas) */
+
+
+  .mobile-category-nav .pill-active { 
+  border-color: rgba(16,185,129,0.7);
+  background-color: rgba(16,185,129,0.15);
+  color: #000000;
+  font-weight: 600;
+}
+
+.mobile-category-nav { 
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.mobile-category-nav .category-scroll { 
+  display:flex; 
+  overflow-x:auto; 
+  white-space:nowrap; 
+  gap: 0.5rem; 
+  padding: 0.5rem 1rem; 
+  -ms-overflow-style:none; 
+  scrollbar-width:none; 
+}
+
+.mobile-category-nav .category-scroll::-webkit-scrollbar { 
+  display: none; 
+}
+
+.mobile-category-nav .pill { 
+  display:inline-flex; 
+  align-items:center; 
+
+  border: 1px solid rgba(0,0,0,0.15);
+  background-color: rgba(0,0,0,0.06);
+  color: #000000;
+
+  padding: 0.375rem 0.75rem; 
+  border-radius: 9999px; 
+  font-size: 0.75rem; 
+  font-weight: 500;
+}
+
+.mobile-category-nav .pill-active { 
+  border-color: rgba(16,185,129,0.7);
+  background-color: rgba(16,185,129,0.15);
+  color: #000000;
+  font-weight: 600;
+}
+
+  .mobile-search-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;                        
+    background-color: #10b981;        
+    padding: 6px 12px;                
+    border-radius: 40px;             
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-search-btn {
+    padding: 4px !important;          
+    width: 32px;                      
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(255,255,255,0.25) !important;
+    border-radius: 50%;
+  }
+
+  .mobile-search-btn .material-symbols-outlined {
+    font-size: 18px !important;       
+  }
+
+  .mobile-search-placeholder {
+    display: inline-block;
+    color: white;
+    font-size: 0.80rem;              
+    opacity: 0.9;
+  }   
+
+}
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10B981",
+                        "accent": "#F59E0B",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F9FAFB",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-sans bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="fixed top-0 left-0 z-50 h-1 bg-primary w-1/3"></div>
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="fixed top-0 left-0 right-0 z-50 w-full glassmorphism shadow-sm md:sticky md:top-0">
+  <div class="container mx-auto px-4">
+    <div class="mobile-header-wrap md:flex md:h-20 md:items-center md:justify-between">
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-3 text-primary">
+          <div class="size-8">
+            <svg fill="none" viewBox="0 0 48 48">
+              <path d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 ferocious 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h1 class="text-xl font-bold">Kemenag TV</h1>
+        </div>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="/dashboard.html" class="text-sm font-medium hover:text-primary">Beranda</a>
+          <a href="/Film.html" class="text-sm font-medium hover:text-primary">Film</a>
+          <a href="/Genre.html" class="text-sm font-medium hover:text-primary">Genre</a>
+          <a href="/Blog.html" class="text-sm font-medium hover:text-primary">Blog</a>
+          <a href="/About.html" class="text-sm font-medium hover:text-primary">Tentang</a>
+          <a href="/Kontak.html" class="text-sm font-medium hover:text-primary">Kontak</a>
+        </nav>
+      </div>
+      
+<div class="relative search-icon-white md:ml-8 md:w-auto">
+    <span class="absolute inset-y-0 left-0 flex items-center pl-4 material-symbols-outlined text-gray-400 dark:text-gray-500">
+        search
+    </span>
+    <input
+    type="search"
+    placeholder="Cari ..."
+    class="search-bar-custom w-full rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-primary border border-gray-300 dark:border-gray-700 dark:bg-gray-800"/>
+</div>
+</div>
+    <div class="mobile-category-nav md:hidden">
+      <nav class="category-scroll">
+        <a class="pill" href="/dashboard.html">Beranda</a>
+        <a class="pill" href="/Film.html">Film</a>
+        <a class="pill" href="/Genre.html">Genre</a>
+        <a class="pill" href="/Blog.html">Blog</a>
+        <a class="pill" href="/About.html">Tentang</a>
+        <a class="pill" href="/Kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="flex-grow">
+<header class="relative h-[60vh] min-h-[400px] w-full">
+<img alt="Kubah masjid yang megah" class="absolute h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2YrseiZIxS__IIKMSRgABev1uzaMr3WbLBlsplx6lSAEZ5-HClm6PlGh9gPx5bY2ealG8cba0x45Uyci5gPDPMAHhPQjZ36f29Gk569VovMQ4-XB9ymjfBlZ5YdwUavPu9PhYVi27lyehQeCu4ZJCVyhs7xxqpKc7LyFmLRAbzdYWvaqXxtWwaRVyB0Z7xSag7BMHP339vPCnebE35Vy9XsxBIWtV0XLmELaizsKnuN7_sbVD4IAdpiZCCeeeP_m6B3FzERQ5IWtn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+<div class="relative flex h-full flex-col items-center justify-center text-center text-white px-4 hero-article">
+<div class="max-w-4xl mx-auto text-center">
+<a class="mb-4 inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-600" href="#">Haji & Umrah</a>
+<h1 class="text-3xl font-extrabold font-display tracking-tight text-white md:text-5xl">Menteri Agama Resmikan Pusat Layanan Haji dan Umrah Terpadu untuk Peningkatan Kualitas Pelayanan Jemaah</h1>
+<div class="mt-6 flex items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-200">
+<div class="flex items-center gap-2">
+<img alt="Author Avatar" class="h-8 w-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRAV5gBF12MR7bTML39AdTu8rvnVkr7S23rHEYzXTaijAEI9WOszk266NLzbR93_DlzCQqFCxa1g1VEV9X1a4-O-yF2Kp4WvCXd_ACb8g0NY1iQe6sN1DWxgZJC8UBJnnqVr5Dddn7A0n15yeeRwLDiWuuJmV5WZNzEO92U8O5ltEFKl5mbLg3n-fg1xCb_QpUbfMaRTvzSJVw_aVAxDj3UoEvJBB62B-MEYCRIJdm9ZvUceLFk6aQbyR-M6Jv7HYZh5JdTTUpwbQ8"/>
+<span>Oleh Tim Redaksi</span>
+</div>
+<span class="hidden md:block">•</span>
+<span>16 Mei 2024</span>
+</div>
+</div>
+</div>
+</header>
+<div class="container mx-auto px-4 py-12 lg:py-16">
+<div class="relative grid grid-cols-12 gap-8">
+<aside class="hidden lg:col-span-1 lg:block">
+<div class="sticky top-28">
+<div class="flex flex-col items-center space-y-4">
+<span class="text-sm font-semibold text-gray-500">Bagikan</span>
+<a class="group flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-gray-200 hover:text-primary dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700" href="#" aria-label="Share">
+<i class="h-5 w-5" data-lucide="share-2"></i>
+</a>
+<a class="group flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-gray-200 hover:text-primary dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700" href="#" aria-label="Facebook">
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.888 3.553 8.96 8.164 9.877V15.18H7.59V12h2.573V9.62c0-2.545 1.51-3.955 3.844-3.955 1.11 0 2.27.198 2.27.198v2.707h-1.37c-1.26 0-1.66.78-1.66 1.597V12h3.04l-.487 3.18h-2.553v6.697A9.963 9.963 0 0 0 22 12z"></path></svg>
+</a>
+<a class="group flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-gray-200 hover:text-primary dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700" href="#" aria-label="WhatsApp">
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.6 14.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.7-.8.9-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.2.4-.4.1-.1.2-.2.2-.4.1-.1.1-.3 0-.4-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.2.8 2.2 1 2.4.1.1 1.5 2.3 3.7 3.2.5.2.9.4 1.2.5.5.2.9.2 1.2.1.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"></path></svg>
+</a>
+</div>
+</div>
+</aside>
+<div class="col-span-12 lg:col-span-11 xl:col-span-10 lg:pl-8">
+    <div class="flex justify-center lg:hidden mb-8 space-x-4">
+        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-gray-200 hover:text-primary dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700" href="#" aria-label="Share">
+            <i class="h-5 w-5" data-lucide="share-2"></i>
+        </a>
+        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-gray-200 hover:text-primary dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700" href="#" aria-label="Facebook">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.888 3.553 8.96 8.164 9.877V15.18H7.59V12h2.573V9.62c0-2.545 1.51-3.955 3.844-3.955 1.11 0 2.27.198 2.27.198v2.707h-1.37c-1.26 0-1.66.78-1.66 1.597V12h3.04l-.487 3.18h-2.553v6.697A9.963 9.963 0 0 0 22 12z"></path></svg>
+        </a>
+        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-gray-200 hover:text-primary dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700" href="#" aria-label="WhatsApp">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.6 14.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.7-.8.9-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.2.4-.4.1-.1.2-.2.2-.4.1-.1.1-.3 0-.4-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.2.8 2.2 1 2.4.1.1 1.5 2.3 3.7 3.2.5.2.9.4 1.2.5.5.2.9.2 1.2.1.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"></path></svg>
+        </a>
+    </div>
+    <div class="prose max-w-none dark:prose-invert prose-primary lg:prose-lg xl:prose-xl">
+        <p><strong>JAKARTA</strong> – Menteri Agama, Yaqut Cholil Qoumas, secara resmi meresmikan Pusat Layanan Haji dan Umrah Terpadu (PLHUT) yang baru. Peresmian ini merupakan bagian dari komitmen Kementerian Agama untuk meningkatkan kualitas pelayanan, efisiensi, dan transparansi bagi calon jemaah haji dan umrah di seluruh Indonesia.</p>
+
+        <p>Dalam sambutannya, Menteri Agama menekankan bahwa PLHUT dirancang sebagai *one-stop service* yang akan memangkas birokrasi dan mempermudah segala proses administrasi yang dibutuhkan jemaah, mulai dari pendaftaran, manasik, hingga keberangkatan.</p>
+        
+        <figure>
+            <img src="http://googleusercontent.com/profile/picture/6" alt="Menteri Agama sedang berpidato di depan podium peresmian PLHUT." class="rounded-lg shadow-lg">
+            <figcaption>Menteri Agama Yaqut Cholil Qoumas saat meresmikan PLHUT di Jakarta.</figcaption>
+        </figure>
+
+        <h2>Integrasi Layanan di Bawah Satu Atap</h2>
+        <p>PLHUT menyatukan berbagai instansi dan unit kerja terkait haji dan umrah dalam satu lokasi. Integrasi layanan ini mencakup:</p>
+        <ul>
+            <li>Pelayanan Pendaftaran dan Pembatalan Porsi Haji.</li>
+            <li>Layanan Pengambilan Foto dan Sidik Jari Biometrik.</li>
+            <li>Penyuluhan dan Bimbingan Manasik Haji/Umrah.</li>
+            <li>Verifikasi dan Legalisasi Dokumen.</li>
+            <li>Informasi Keuangan Haji dan Jaminan Produk Halal (JPH).</li>
+        </ul>
+
+        <p>“Tidak ada lagi cerita jemaah harus berpindah-pindah kantor untuk mengurus dokumen. Semua selesai di satu tempat dengan sistem digital yang terintegrasi,” ujar Gus Yaqut, sapaan akrab Menteri Agama.</p>
+
+        <h2>Pemanfaatan Teknologi Digital</h2>
+        <p>Pembangunan PLHUT juga diiringi dengan peningkatan infrastruktur digital. Setiap layanan telah didukung oleh aplikasi dan sistem antrian terpusat, yang memungkinkan calon jemaah memantau status permohonan mereka secara real-time.</p>
+
+        <blockquote class="text-lg italic border-l-4 border-primary pl-4 text-gray-700 dark:text-gray-300 my-6">
+            "Modernisasi layanan adalah kunci. Dengan PLHUT, kami tidak hanya menjanjikan pelayanan yang cepat, tetapi juga yang transparan dan akuntabel. Ini adalah wujud nyata reformasi birokrasi di Kementerian Agama."
+            <footer>— **Dr. Hilman Wajdi, M.A.**, Dirjen Penyelenggaraan Haji dan Umrah</footer>
+        </blockquote>
+
+        <h2>Dampak Positif bagi Jemaah</h2>
+        <p>Dampak dari peresmian PLHUT ini diharapkan akan signifikan dalam beberapa aspek:</p>
+        <ol>
+            <li>**Efisiensi Waktu:** Pengurusan dokumen yang sebelumnya memakan waktu berhari-hari kini bisa diselesaikan dalam hitungan jam.</li>
+            <li>**Kemudahan Akses:** Lokasi PLHUT yang strategis diyakini akan lebih mudah dijangkau oleh masyarakat.</li>
+            <li>**Peningkatan Keterbukaan:** Semua informasi terkait kuota, biaya, dan jadwal disajikan secara terbuka.</li>
+        
+        </ol>
+        <p>Ke depan, Kementerian Agama berencana untuk mereplikasi model PLHUT ini di berbagai kantor wilayah kabupaten/kota lainnya agar seluruh masyarakat Indonesia dapat merasakan manfaat dari peningkatan kualitas layanan haji dan umrah secara merata.</p>
+        <p>Peresmian ini diakhiri dengan peninjauan langsung fasilitas baru oleh Menteri Agama dan jajaran eselon I, memastikan semua sistem berjalan optimal sebelum mulai beroperasi penuh minggu depan.</p>
+    </div>
+</div>
+</div>
+<div class="container mx-auto px-4 mt-16 max-w-5xl">
+<div class="rounded-xl bg-white dark:bg-gray-800 p-8 shadow-sm flex flex-col sm:flex-row items-center gap-8">
+<img alt="Author Avatar" class="h-24 w-24 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2xPwG1TEgTHc5188f6vY8tM-SRNTvcE0scxDIKZav9fwH7MfbreBkDGIgFrj-zX89Bq1fAD2NY8zX85of2j5LmqVovtWrpN3lddDLFd5fC4l_kIjtkn-eo1aVd6S7wlwJouThKlvQBU2HhrptkFrbfurFHQSwYWFR2_gNT1_OkG8_uA1ZY0eQtnpV8H0TmBwm2Crj7-o5KNAIPuqWW-MAEKs7UCwVD4Gxu7odJ9cRykW5uW1rK9a7KKwZ2P0ymprxvZLQZj_kPzLS"/>
+<div>
+<h4 class="text-xs font-semibold uppercase text-primary tracking-wider">Ditulis oleh</h4>
+<h3 class="text-2xl font-bold font-display mt-1">Tim Redaksi Kemenag TV</h3>
+<p class="mt-2 text-gray-600 dark:text-gray-400">Tim Redaksi Kemenag TV adalah sekelompok jurnalis dan penulis profesional yang berdedikasi untuk menyajikan informasi yang akurat, berimbang, dan mencerahkan seputar kegiatan dan kebijakan Kementerian Agama serta isu-isu keagamaan di Indonesia.</p>
+</div>
+</div>
+<section class="mt-20">
+<h2 class="text-3xl font-bold font-display mb-8 text-center">Artikel Serupa</h2>
+<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+<div class="group flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 dark:bg-gray-800">
+<a class="block" href="#">
+<img alt="Siswa belajar di kelas" class="aspect-video w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxGjmtE-E0oXsVw1DEuiMTFitJsGaKfNLo41NVyu8ebKjGS9ihVOZoDxlVERwznkITwBGKE2tcZw0SZ0M22sKjPlfOJ7TImLzCKi4vWN9MXD0ET_z8UsBWXQOSPjtRTaXGG4pftSUqdfQJnqrgqjBrHKdPHMUseNbUpiM47ANWoajwVOdKXtQt3Day8isXM7yXIn7UVgaq1HUIFEbjtAfl1AUYZQJQyPgcDKuwJDuTya9rmzw8RYUF87g9VK6ZGf4tSqZq_mI7hro"/>
+</a>
+<div class="flex flex-1 flex-col p-5">
+<p class="mb-2 text-xs text-gray-500 dark:text-gray-400">15 Mei 2024 • Tim Redaksi</p>
+<h3 class="font-bold text-lg leading-snug line-clamp-2">Kemenag Luncurkan Program Beasiswa Santri Berprestasi 2024</h3>
+<p class="mt-2 text-sm text-gray-600 dark:text-gray-300 line-clamp-3">Program ini membuka kesempatan bagi santri dari seluruh Indonesia untuk melanjutkan pendidikan ke jenjang yang lebih tinggi di dalam dan luar negeri.</p>
+<a class="mt-auto pt-4 text-sm font-semibold text-primary hover:underline flex items-center gap-1" href="#">
+                                    Baca Selengkapnya
+                                    <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="group flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 dark:bg-gray-800">
+<a class="block" href="#">
+<img alt="Berbagai macam produk makanan halal" class="aspect-video w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCReHbXE6aPvbqgeoXaOHX5TehnHB3-cX_toqkZKv7DrgxKLl4O0hsDdPG3lx9TnKdEMf-0LpwnQByU6Y5qVTOGi1DwCz0CKbzqrAtsrVqcg1KvGHjJIalrmGTaJvSTQ0jsjUtQuKzEp1XUYAUXDX_VcLSQGgg-LkSweTr256LyLsKb9Q-Iz5o5ZYoauSv8ecMxBOlZWOJTmOQuL7BJFYhERpoYooLlOkXDwa1XrfbGxNoqISgpep0z-QITnYJ1UIVo6i6CremCx1S5"/>
+</a>
+<div class="flex flex-1 flex-col p-5">
+<p class="mb-2 text-xs text-gray-500 dark:text-gray-400">14 Mei 2024 • Redaksi Halal</p>
+<h3 class="font-bold text-lg leading-snug line-clamp-2">Pentingnya Sertifikasi Halal: BPJPH Targetkan 1 Juta UMKM Tersertifikasi Tahun Ini</h3>
+<p class="mt-2 text-sm text-gray-600 dark:text-gray-300 line-clamp-3">Badan Penyelenggara Jaminan Produk Halal (BPJPH) Kemenag menggencarkan program Sertifikasi Halal Gratis (SEHATI) bagi pelaku Usaha Mikro dan Kecil.</p>
+<a class="mt-auto pt-4 text-sm font-semibold text-primary hover:underline flex items-center gap-1" href="#">
+                                    Baca Selengkapnya
+                                    <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="group flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 dark:bg-gray-800">
+<a class="block" href="#">
+<img alt="Tokoh lintas agama berjabat tangan" class="aspect-video w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgI3mZ9hNyrsyR4ttYRyU7QU4Ne3mWqAhT0BLwgc1OPZMbST9qqDH0vnkY6SlJT18OqQpz5B5Yec6jWBPFaOpDtf1HfbZiNg_9kyl5awFPFgNT4XlSLwLuMrwowk6lTPdhZ53-k_A1JRWYMHvdmWqIePZtHjAwFs6HGtQd3eTicYBC51ST1hbC7S8WzbuPWkWnafOrQozfvIyPsvSfDsqY1hjBnvwC-TkRZm5WUdnQMi5yr-jnMBH6xzyaXniIz41FqAZlQTag3GZF"/>
+</a>
+<div class="flex flex-1 flex-col p-5">
+<p class="mb-2 text-xs text-gray-500 dark:text-gray-400">13 Mei 2024 • Pusat Kerukunan</p>
+<h3 class="font-bold text-lg leading-snug line-clamp-2">Dialog Lintas Agama Perkuat Moderasi Beragama di Tingkat Daerah</h3>
+<p class="mt-2 text-sm text-gray-600 dark:text-gray-300 line-clamp-3">Forum Kerukunan Umat Beragama (FKUB) dari berbagai daerah berkumpul untuk berbagi pengalaman dan strategi dalam merawat kebhinekaan.</p>
+<a class="mt-auto pt-4 text-sm font-semibold text-primary hover:underline flex items-center gap-1" href="#">
+                                    Baca Selengkapnya
+                                    <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer class="bg-gray-100 border-t border-gray-200">
+    <div class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3 text-primary">
+                    <div class="size-8">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold text-text-light">Kemenag TV</h1>
+                </div>
+                <p class="text-sm text-gray-500">Menyajikan konten religius yang mendalam dan mencerahkan untuk bangsa. Sumber Anda untuk pengetahuan spiritual dan koneksi komunitas.</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-text-light">Tautan Cepat</h3>
+                <nav class="mt-4 flex flex-col gap-2">
+                    <a class="text-sm text-gray-500 hover:text-primary" href="#">VOD</a>
+                    <a class="text-sm text-gray-500 hover:text-primary" href="#">Blog</a>
+                    <a class="text-sm text-gray-500 hover:text-primary" href="#">FAQ</a>
+                    <a class="text-sm text-gray-500 hover:text-primary" href="#">Acara Langsung</a>
+                </nav>
+            </div>
+            <div>
+                <h3 class="font-bold text-text-light">Hubungi Kami</h3>
+                <div class="mt-4 flex flex-col gap-2 text-sm text-gray-500">
+                    <p>Jl. Lapangan Banteng Barat No. 3-4, Jakarta Pusat</p>
+                    <p>Telepon: (021) 123-4567</p>
+                    <p>Email: kontak@kemenag.go.id</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold text-text-light">Ikuti Kami</h3>
+                <div class="mt-4 flex gap-4">
+                    <a class="text-gray-500 hover:text-primary" href="#">
+                        <i data-lucide="twitter"></i>
+                    </a>
+                    <a class="text-gray-500 hover:text-primary" href="#">
+                        <i data-lucide="instagram"></i>
+                    </a>
+                    <a class="text-gray-500 hover:text-primary" href="#">
+                        <i data-lucide="facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 border-t border-gray-200 pt-8 text-center text-sm text-gray-500">
+            <p>© 2024 Kementerian Agama Republik Indonesia. Semua hak dilindungi.</p>
+        </div>
+    </div>
+</footer>
+</div>
+<script>
+    lucide.createIcons();
+    // Script untuk navigasi mobile yang aktif
+    document.addEventListener("DOMContentLoaded", function () {
+      const currentPage = window.location.pathname.toLowerCase();
+      const links = document.querySelectorAll(".mobile-category-nav .pill");
+
+      links.forEach(link => {
+        const href = link.getAttribute("href").toLowerCase();
+        if (currentPage.includes(href.replace("/", ""))) {
+          link.classList.add("pill-active");
+        }
+      });
+
+      links.forEach(link => {
+        link.addEventListener("click", function () {
+          // Hilangkan aktif dari semua pill
+          links.forEach(l => l.classList.remove("pill-active"));
+
+          this.classList.add("pill-active");
+        });
+      });
+    });
+
+</script>
+</body>
+</html>

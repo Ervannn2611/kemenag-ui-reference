@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kontak - Kementerian Agama</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+        }
+        .dark .glassmorphism {
+            background: rgba(16, 34, 29, 0.8);
+        }
+        .line-clamp-2 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+        .line-clamp-3 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+       
+@media (max-width: 768px) {
+    
+  header.glassmorphism nav { 
+    display: none; 
+  }
+
+ .mobile-header-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 14px;   
+  }
+
+  .mobile-search-container {
+    width: 150px;       
+    flex-shrink: 0;
+    position: relative;
+
+    margin-left: 15px;   
+    margin-top: 5px;      
+  }
+
+  .search-icon-white .material-symbols-outlined {
+    color: #ffffff !important;
+  }
+
+  main {
+    padding-top: 100px !important;
+  }
+
+   /* Warna search bar seperti judul Kemenag TV */
+        .search-bar-custom {
+        background-color: rgba(16,185,129,0.7) !important;
+        color: white rgba(16,185,129,0.15);
+        border: none !important;
+        }
+
+        .search-bar-custom + span,
+        .search-bar-custom ~ .material-symbols-outlined {
+        color: white !important;
+        }
+
+        .search-bar-custom::placeholder {
+        color: #fff !important;
+        }
+        .search-icon-white .material-symbols-outlined {
+        color: #ffffff !important;
+        }
+
+
+  .mobile-category-nav .pill-active { 
+  border-color: rgba(16,185,129,0.7);
+  background-color: rgba(16,185,129,0.15);
+  color: #000000;
+  font-weight: 600;
+}
+
+.mobile-category-nav { 
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.mobile-category-nav .category-scroll { 
+  display:flex; 
+  overflow-x:auto; 
+  white-space:nowrap; 
+  gap: 0.5rem; 
+  padding: 0.5rem 1rem; 
+  -ms-overflow-style:none; 
+  scrollbar-width:none; 
+}
+
+.mobile-category-nav .category-scroll::-webkit-scrollbar { 
+  display: none; 
+}
+
+.mobile-category-nav .pill { 
+  display:inline-flex; 
+  align-items:center; 
+
+  border: 1px solid rgba(0,0,0,0.15);
+  background-color: rgba(0,0,0,0.06);
+  color: #000000;
+
+  padding: 0.375rem 0.75rem; 
+  border-radius: 9999px; 
+  font-size: 0.75rem; 
+  font-weight: 500;
+}
+
+.mobile-category-nav .pill-active { 
+  border-color: rgba(16,185,129,0.7);
+  background-color: rgba(16,185,129,0.15);
+  color: #000000;
+  font-weight: 600;
+}
+
+  .mobile-search-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;                        
+    background-color: #10b981;        
+    padding: 6px 12px;                
+    border-radius: 40px;             
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-search-btn {
+    padding: 4px !important;          
+    width: 32px;                      
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(255,255,255,0.25) !important;
+    border-radius: 50%;
+  }
+
+  .mobile-search-btn .material-symbols-outlined {
+    font-size: 18px !important;       
+  }
+
+  .mobile-search-placeholder {
+    display: inline-block;
+    color: white;
+    font-size: 0.80rem;              
+    opacity: 0.9;
+  }
+}
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10B981",
+                        "accent": "#F59E0B",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F9FAFB",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="fixed top-0 left-0 right-0 z-50 w-full glassmorphism shadow-sm md:sticky md:top-0">
+  <div class="container mx-auto px-4">
+    <div class="mobile-header-wrap md:flex md:h-20 md:items-center md:justify-between">
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-3 text-primary">
+          <div class="size-8">
+            <svg fill="none" viewBox="0 0 48 48">
+              <path d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h1 class="text-xl font-bold">Kemenag TV</h1>
+        </div>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="/dashboard.html" class="text-sm font-medium hover:text-primary">Beranda</a>
+          <a href="/Film.html" class="text-sm font-medium hover:text-primary">Film</a>
+          <a href="/Genre.html" class="text-sm font-medium hover:text-primary">Genre</a>
+          <a href="/Blog.html" class="text-sm font-medium hover:text-primary">Blog</a>
+          <a href="/About.html" class="text-sm font-medium hover:text-primary">Tentang</a>
+          <a href="/Kontak.html" class="text-sm font-medium text-primary">Kontak</a>
+        </nav>
+      </div>
+      
+ <div class="relative search-icon-white mobile-search-container md:ml-8 md:w-auto">
+    <span class="absolute inset-y-0 left-0 flex items-center pl-4 material-symbols-outlined">
+        search
+    </span>
+    <input
+    type="search"
+    placeholder="Cari ..."
+    class="search-bar-custom w-full rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-white"/>
+</div>
+    </div>
+    <!-- mobile category -->
+    <div class="mobile-category-nav md:hidden">
+      <nav class="category-scroll">
+        <a class="pill" href="/dashboard.html">Beranda</a>
+        <a class="pill" href="/Film.html">Film</a>
+        <a class="pill" href="/Genre.html">Genre</a>
+        <a class="pill" href="/Blog.html">Blog</a>
+        <a class="pill" href="/About.html">Tentang</a>
+        <a class="pill" href="/Kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="flex-grow">
+<div class="container mx-auto px-4 py-12 md:py-20">
+<div class="mb-12 text-center md:mb-16">
+<h1 class="text-4xl font-bold tracking-tight text-text-light dark:text-text-dark md:text-5xl">Hubungi Kami</h1>
+<p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-400">Punya pertanyaan seputar layanan atau konten kami? Kami siap membantu.</p>
+</div>
+<div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+<div class="space-y-12">
+<div class="space-y-8">
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined !text-3xl">location_on</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold">Alamat</h3>
+<p class="text-gray-600 dark:text-gray-400">Jl. Lapangan Banteng Barat No. 3-4, Jakarta Pusat, DKI Jakarta, Indonesia</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined !text-3xl">mail</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold">Email</h3>
+<p class="text-gray-600 dark:text-gray-400">dukungan@kemenag.go.id</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined !text-3xl">call</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold">Telepon</h3>
+<p class="text-gray-600 dark:text-gray-400">(021) 123-4567</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined !text-3xl">schedule</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold">Jam Operasional</h3>
+<p class="text-gray-600 dark:text-gray-400">Senin - Jumat: 08:00 - 16:00 WIB</p>
+</div>
+</div>
+</div>
+<div class="relative w-full overflow-hidden rounded-xl shadow-md">
+<div class="aspect-[16/9] bg-gray-200 dark:bg-gray-700"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-800 shadow-lg transition-transform hover:scale-105 dark:bg-gray-900 dark:text-white">
+<span class="material-symbols-outlined">map</span>
+View on Google Maps
+</button>
+</div>
+</div>
+</div>
+<div class="relative bg-emerald-800 p-8 text-white rounded-xl overflow-hidden sm:p-10">
+  <!-- Decorative circles -->
+  <div class="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-emerald-900/50"></div>
+  <div class="absolute -top-16 -left-16 h-48 w-48 rounded-full bg-emerald-900/50 opacity-50"></div>
+
+  <div class="relative z-10">
+    <h2 class="text-3xl font-bold">Kirim Pesan</h2>
+    <p class="mt-2 text-emerald-200">Hubungi kami kapan saja dengan mengisi form di bawah.</p>
+
+    <form action="#" method="POST" class="mt-8 space-y-6">
+      <div>
+        <label class="block text-sm font-medium text-emerald-200" for="full-name">Nama Lengkap</label>
+        <div class="mt-1">
+          <input type="text" name="full-name" id="full-name" placeholder="Masukkan nama lengkap Anda"
+            class="block w-full rounded-lg border border-emerald-600 bg-emerald-900/50 py-2.5 px-4 text-white placeholder-emerald-300 focus:border-amber-400 focus:ring-amber-400 focus:ring-1 focus:outline-none"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-emerald-200" for="email">Alamat Email</label>
+        <div class="mt-1">
+          <input type="email" name="email" id="email" placeholder="Masukkan alamat email Anda"
+            class="block w-full rounded-lg border border-emerald-600 bg-emerald-900/50 py-2.5 px-4 text-white placeholder-emerald-300 focus:border-amber-400 focus:ring-amber-400 focus:ring-1 focus:outline-none"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-emerald-200" for="category">Kategori</label>
+        <div class="mt-1">
+          <select name="category" id="category"
+            class="block w-full rounded-lg border border-emerald-600 bg-emerald-900/50 py-2.5 px-4 text-white placeholder-emerald-300 focus:border-amber-400 focus:ring-amber-400 focus:ring-1 focus:outline-none">
+            <option>Pertanyaan Umum</option>
+            <option>Dukungan Teknis</option>
+            <option>Saran & Masukan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-emerald-200" for="message">Pesan Anda</label>
+        <div class="mt-1">
+          <textarea name="message" id="message" rows="4" placeholder="Tuliskan pesan Anda di sini..."
+            class="block w-full rounded-lg border border-emerald-600 bg-emerald-900/50 py-2.5 px-4 text-white placeholder-emerald-300 focus:border-amber-400 focus:ring-amber-400 focus:ring-1 focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <div>
+        <button type="submit"
+          class="w-full flex justify-center py-3 px-4 rounded-lg bg-amber-400 text-emerald-900 font-bold shadow-lg hover:bg-amber-500 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-400">
+          Kirim Pesan
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</div>
+<div class="mt-16 rounded-xl bg-gray-100 p-8 dark:bg-gray-800/50 md:mt-24">
+<div class="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
+<div>
+<h2 class="text-xl font-bold">Mencari jawaban cepat?</h2>
+<p class="mt-1 text-gray-600 dark:text-gray-400">Lihat halaman Pertanyaan Umum kami untuk menemukan jawaban atas pertanyaan umum.</p>
+</div>
+<a class="flex min-w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-primary text-white text-base font-bold shadow-md transition-transform hover:scale-105" href="#">
+Lihat Pertanyaan Umum (FAQ)
+</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-4 py-12">
+<div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold text-text-light dark:text-text-dark">Kemenag TV</h1>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400">Menyajikan konten keagamaan yang mendalam dan menguatkan bagi bangsa. Sumber pengetahuan spiritual dan koneksi komunitas Anda.</p>
+</div>
+<div>
+<h3 class="font-bold">Tautan Cepat</h3>
+<nav class="mt-4 flex flex-col gap-2">
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">VOD</a>
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Blog</a>
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Tanya Jawab</a>
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Acara Langsung</a>
+</nav>
+</div>
+<div>
+<h3 class="font-bold">Hubungi Kami</h3>
+<div class="mt-4 flex flex-col gap-2 text-sm text-gray-600 dark:text-gray-400">
+<p>Jl. Lapangan Banteng Barat No. 3-4, Jakarta Pusat</p>
+<p>Telepon: (021) 123-4567</p>
+<p>Email: contact@kemenag.go.id</p>
+</div>
+</div>
+<div>
+<h3 class="font-bold">Ikuti Kami</h3>
+<div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+<p>© 2024 Kementerian Agama Republik Indonesia. Hak cipta dilindungi.</p>
+</div>
+</div>
+</footer>
+</div>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+  const currentPage = window.location.pathname.toLowerCase();
+  const links = document.querySelectorAll(".mobile-category-nav .pill");
+
+  links.forEach(link => {
+    const href = link.getAttribute("href").toLowerCase();
+    if (currentPage.includes(href.replace("/", ""))) {
+      link.classList.add("pill-active");
+    }
+  });
+
+  links.forEach(link => {
+    link.addEventListener("click", function () {
+      links.forEach(l => l.classList.remove("pill-active"));
+      this.classList.add("pill-active");
+    });
+  });
+});
+
+</script>
+</body>
+</html>

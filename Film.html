@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Katalog Film - Kementerian Agama</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+        }
+        .dark .glassmorphism {
+            background: rgba(16, 34, 29, 0.8);
+        }
+        .line-clamp-2 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+        .line-clamp-3 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+       
+        @media (max-width: 768px) {
+  header.glassmorphism nav { 
+    display: none; 
+  }
+
+ .mobile-header-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 14px;  
+  }
+
+  .mobile-search-container {
+    width: 150px;        
+    flex-shrink: 0;
+    position: relative;
+
+    margin-left: 15px;   
+    margin-top: 5px;      
+  }
+
+  /* Icon tetap putih */
+  .search-icon-white .material-symbols-outlined {
+    color: #ffffff !important;
+  }
+  main {
+    padding-top: 100px !important;
+  }
+
+        .search-bar-custom {
+        background-color: rgba(16,185,129,0.7) !important;
+        color: white rgba(16,185,129,0.15);
+        border: none !important;
+        }
+
+        .search-bar-custom + span,
+        .search-bar-custom ~ .material-symbols-outlined {
+        color: white !important;
+        }
+
+        .search-bar-custom::placeholder {
+        color: #fff !important;
+        }
+        .search-icon-white .material-symbols-outlined {
+        color: #ffffff !important;
+        }
+
+
+  .mobile-category-nav .pill-active { 
+  border-color: rgba(16,185,129,0.7);
+  background-color: rgba(16,185,129,0.15);
+  color: #000000;
+  font-weight: 600;
+}
+
+.mobile-category-nav { 
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.mobile-category-nav .category-scroll { 
+  display:flex; 
+  overflow-x:auto; 
+  white-space:nowrap; 
+  gap: 0.5rem; 
+  padding: 0.5rem 1rem; 
+  -ms-overflow-style:none; 
+  scrollbar-width:none; 
+}
+
+.mobile-category-nav .category-scroll::-webkit-scrollbar { 
+  display: none; 
+}
+
+.mobile-category-nav .pill { 
+  display:inline-flex; 
+  align-items:center; 
+
+  border: 1px solid rgba(0,0,0,0.15);
+  background-color: rgba(0,0,0,0.06);
+  color: #000000;
+
+  padding: 0.375rem 0.75rem; 
+  border-radius: 9999px; 
+  font-size: 0.75rem; 
+  font-weight: 500;
+}
+
+.mobile-category-nav .pill-active { 
+  border-color: rgba(16,185,129,0.7);
+  background-color: rgba(16,185,129,0.15);
+  color: #000000;
+  font-weight: 600;
+}
+
+  .mobile-search-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;                        
+    background-color: #10b981;        
+    padding: 6px 12px;                
+    border-radius: 40px;             
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-search-btn {
+    padding: 4px !important;          
+    width: 32px;                      
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(255,255,255,0.25) !important;
+    border-radius: 50%;
+  }
+
+  .mobile-search-btn .material-symbols-outlined {
+    font-size: 18px !important;       
+  }
+
+  .mobile-search-placeholder {
+    display: inline-block;
+    color: white;
+    font-size: 0.80rem;              
+    opacity: 0.9;
+  }
+}
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10B981",
+                        "accent": "#F59E0B",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F9FAFB",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="fixed top-0 left-0 right-0 z-50 w-full glassmorphism shadow-sm md:sticky md:top-0">
+  <div class="container mx-auto px-4">
+    <div class="mobile-header-wrap md:flex md:h-20 md:items-center md:justify-between">
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-3 text-primary">
+          <div class="size-8">
+            <svg fill="none" viewBox="0 0 48 48">
+              <path d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h1 class="text-xl font-bold">Kemenag TV</h1>
+        </div>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="/dashboard.html" class="text-sm font-medium hover:text-primary">Beranda</a>
+          <a href="/Film.html" class="text-sm font-medium text-primary">Film</a>
+          <a href="/Genre.html" class="text-sm font-medium hover:text-primary">Genre</a>
+          <a href="/Blog.html" class="text-sm font-medium hover:text-primary">Blog</a>
+          <a href="/About.html" class="text-sm font-medium hover:text-primary">Tentang</a>
+          <a href="/Kontak.html" class="text-sm font-medium hover:text-primary">Kontak</a>
+        </nav>
+      </div>
+      
+ <div class="relative search-icon-white mobile-search-container md:ml-8 md:w-auto">
+    <span class="absolute inset-y-0 left-0 flex items-center pl-4 material-symbols-outlined">
+        search
+    </span>
+    
+    <input
+    type="search"
+    placeholder="Cari ..."
+    class="search-bar-custom w-full rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-white"/>
+</div>
+
+    </div>
+
+    <!-- mobile category -->
+    <div class="mobile-category-nav md:hidden">
+      <nav class="category-scroll">
+        <a class="pill" href="/dashboard.html">Beranda</a>
+        <a class="pill" href="/Film.html">Film</a>
+        <a class="pill" href="/Genre.html">Genre</a>
+        <a class="pill" href="/Blog.html">Blog</a>
+        <a class="pill" href="/About.html">Tentang</a>
+        <a class="pill" href="/Kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="flex-grow bg-gray-50 dark:bg-gray-900/50 pt-0 mt-0" >
+<div class="container mx-auto px-4 py-8">
+<div class="flex flex-col gap-8 lg:flex-row">
+<aside id="filters-sidebar" class="
+    /* 1. POSISI & TRANSISI */
+    fixed inset-y-0 left-0 z-50 
+    -translate-x-full transition-transform duration-300 
+    
+    /* 2. UKURAN MOBILE (PERBAIKAN UTAMA) */
+    /* Ini membuat sidebar hanya mengambil sebagian layar (sekitar 85% atau max 320px), bukan full */
+    w-[85%] sm:w-[320px]
+    
+    /* 3. GAYA MOBILE MODERN */
+    h-screen overflow-y-auto
+    bg-white/95 dark:bg-gray-900/95 backdrop-blur-md
+    shadow-2xl border-r border-gray-200 dark:border-gray-800
+    rounded-r-2xl p-5
+
+    /* 4. RESET TAMPILAN DESKTOP (JANGAN UBAH) */
+    lg:translate-x-0 lg:static lg:w-1/5 lg:h-screen 
+    lg:bg-transparent lg:shadow-none lg:border-none lg:rounded-none lg:p-0 lg:backdrop-blur-none
+">
+    
+    <div class="space-y-6">
+        <div class="flex items-center justify-between lg:hidden border-b border-gray-100 dark:border-gray-800 pb-4 mb-2">
+            <div>
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">Filter</h2>
+                <p class="text-xs text-gray-500">Sesuaikan konten Anda</p>
+            </div>
+            <button id="close-filters" class="rounded-full p-2 text-gray-500 hover:bg-gray-100 hover:text-red-500 dark:hover:bg-gray-800 transition-colors" aria-label="Tutup filter">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="space-y-1">
+            
+            <details class="group p-2 rounded-lg transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50" open="">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gray-700 dark:text-gray-200">
+                    <span>Genre</span>
+                    <span class="material-symbols-outlined text-gray-400 transition-transform duration-300 group-open:rotate-180">expand_more</span>
+                </summary>
+                <div class="mt-3 space-y-3 pl-1">
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input checked="" class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">Fiqh</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">Sejarah Islam</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">Tafsir</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">Keluarga</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input checked="" class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">Dokumenter</span>
+                    </label>
+                </div>
+            </details>
+
+            <hr class="border-gray-100 dark:border-gray-800 lg:hidden my-2">
+
+            <details class="group p-2 rounded-lg transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gray-700 dark:text-gray-200">
+                    <span>Tahun</span>
+                    <span class="material-symbols-outlined text-gray-400 transition-transform duration-300 group-open:rotate-180">expand_more</span>
+                </summary>
+                <div class="mt-3 space-y-3 pl-1">
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">2025</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">2024</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">2023</span>
+                    </label>
+                     <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">2022</span>
+                    </label>
+                </div>
+            </details>
+
+            <hr class="border-gray-100 dark:border-gray-800 lg:hidden my-2">
+
+            <details class="group p-2 rounded-lg transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-gray-700 dark:text-gray-200">
+                    <span>Penceramah</span>
+                    <span class="material-symbols-outlined text-gray-400 transition-transform duration-300 group-open:rotate-180">expand_more</span>
+                </summary>
+                <div class="mt-3 space-y-3 pl-1">
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">Prof. Dr. Quraish Shihab</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">KH. Abdullah Gymnastiar</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group/item">
+                        <input class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary" type="checkbox"/>
+                        <span class="text-sm text-gray-600 dark:text-gray-400 group-hover/item:text-primary transition-colors">Ust. Hanan Attaki</span>
+                    </label>
+                </div>
+            </details>
+        </div>
+
+        <div class="pt-4 lg:hidden">
+            <button onclick="document.getElementById('close-filters').click()" class="w-full rounded-xl bg-primary py-3 font-semibold text-white shadow-lg shadow-primary/30 hover:bg-primary/90 transition-transform active:scale-95">
+                Terapkan Filter
+            </button>
+        </div>
+    </div>
+</aside>
+<div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-black/40 backdrop-blur-sm lg:hidden"></div>
+<div class="w-full lg:w-4/5">
+<div class="mb-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+<div class="flex w-full items-center gap-4 sm:w-auto">
+<button id="open-filters" class="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium lg:hidden dark:border-gray-600">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+<span>Filter</span>
+</button>
+<select class="w-full rounded-lg border-gray-300 text-sm focus:border-primary focus:ring-primary sm:w-48 dark:border-gray-600 dark:bg-gray-800">
+<option>Urutkan: Terbaru</option>
+<option>Urutkan: Terpopuler</option>
+<option>Urutkan: A-Z</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+<div class="group relative cursor-pointer overflow-hidden rounded-lg">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 shadow-md transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 2 / 3;">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjL--FFppqSJJkrapAYc7Z_1j7iSsj03e4yHNWnslO5jwwcwR-nnIbilmcKqLNLaY7U8GOiSTVoI9HXlJUBttyQOekN4UYHCmGLN14Vz27hNwDJYZJpvVYKzRuXBgkkj5f6obWT9cMEvfGuoCNKyCVYy36T58O0_WGSl7jZkCwiiz9ZOSX3dZqC7C675nTMW9EiCYzAAL6Ku6jYUK8PnbNalV2Xcm5fvqryyr17JxH4gEf9XZHUcZkFS9MvbX1xmQYKbRCteBEvfW3')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+<span class="absolute top-2 right-2 rounded-md bg-primary px-2 py-0.5 text-xs font-semibold text-white">BARU</span>
+</div>
+<div class="mt-2">
+<h3 class="font-semibold leading-tight line-clamp-2">Khutbah tentang Kasih Sayang</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">2024 • 45m</p>
+</div>
+</div>
+<div class="group relative cursor-pointer overflow-hidden rounded-lg">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 shadow-md transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 2 / 3;">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1HanFTyryNd2voc2kAbh2d0giwzzDWUk26V67GcHoYHal2L45L0YMOfsCPWeqfFZoaRfz0Ta6-S4WtDtLxN1z1tIoQrSRmBhaSnnjn9JlH2d5tNUa2DkpdkmgTujkMszpnrLGx_aRFyDCALr9q9ej2OAtsYNWntQmrg0i4rbCbh8b6ypUOBoEE1nG9d1kIg07wYB3UzXqZ3m7r3YCD6FrEC9v9sjkoSci9Wm-mkJAAEbtUuZ3DPmhdL_JrRxy3QfXmNlYrFu7jV')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<h3 class="font-semibold leading-tight line-clamp-2">Memahami Kitab Suci</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">2023 • 1h 15m</p>
+</div>
+</div>
+<div class="group relative cursor-pointer overflow-hidden rounded-lg">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 shadow-md transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 2 / 3;">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAWw-9JKKIjN5L4VBY-RJ18ROI9HbktBlnmg9k7fkTmCFct6tsQhPI4JPH69tAZa2Nbn0WDoGXouS9J4bUlj1dWlDmaBspxlbbxpx3VlqIBjaWgFOZNUBskGBkBMoL-hikOybJz9YP6EiFAMPA-kzE0V2rrluu7bDw-OzB0VgQUudz-4_k0G0XTv65AOILkHCzCKvaYW1PKfCIOg9pkDk5VPdBSA453O9VW_Pzmv8z4OhW6PjS68MvEOk2sTyJ_pLjhrBlLEou2ZPab')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<h3 class="font-semibold leading-tight line-clamp-2">Peran Keluarga dalam Keimanan</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">2023 • 30m</p>
+</div>
+</div>
+<div class="group relative cursor-pointer overflow-hidden rounded-lg">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 shadow-md transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 2 / 3;">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJBKF6hGJH_3jT3yGWDIQEMshmq1CjNvIVv78PUtJmW29xhaDQzfYIwCk1D7AQ1Z9ZFZ4zq1b_Ia2DT-8ULSPPSYd1l0G1BU48Uga6FDLQN0NQNaxEWLq_4GPctxj089-ILPx6tvTqg3BCBMUt4xXabpAVWD9p8rFQf-YZ8OsfECaEI1GP_c9U293nEkH7J_fPsFdjTcvr-sAKt2LuJ9QJZhJFA5pjtZ3KZ6kInIkizw2dCRIWjFuCLHQ8aBU7tlzj4MVHTFVpEUrn')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+<span class="absolute top-2 right-2 rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-white">HD</span>
+</div>
+<div class="mt-2">
+<h3 class="font-semibold leading-tight line-clamp-2">Community and Belief in the Modern Era</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">2022 • 55m</p>
+</div>
+</div>
+<div class="group relative cursor-pointer overflow-hidden rounded-lg">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 shadow-md transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 2 / 3;">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2n5KtNDKo2ZEUY7zmWRXnSmXOg5khvQmcAOoW1DYhNAHPngZjCK52c8PBcSJ5W3VmYH-wI54Ai3_zJkd3vagFwHIS0_wgHeZEI3mfVEgA_WasUrEeQEvsY1m4Pauj8H0-pQTrILT-SoOrdpDLaQdIIuQAsIEDG35eerz132bxpdNuJHLHZlKERJs2MMqgw1rBscurygYVsa3Rrm_2cagcCu8mUyBbs_gNNd5cztX0B73NokfYkUl4rT2JayB25fjqliBYJqrNEght')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<h3 class="font-semibold leading-tight line-clamp-2">Historical Perspectives</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">2022 • 1h 5m</p>
+</div>
+</div>
+</div>
+<section>
+
+    <br>
+<h2 class="text-2xl font-bold tracking-tight px-4 pb-4">Seri Edukasi</h2>
+<div class="flex overflow-x-auto p-4 gap-4 [-ms-scrollbar-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+<div class="group relative cursor-pointer overflow-hidden rounded-lg min-w-64 flex-1">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 transition-transform duration-300 group-hover:scale-105 aspect-video" data-alt="Children learning in a classroom">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZxGjmtE-E0oXsVw1DEuiMTFitJsGaKfNLo41NVyu8ebKjGS9ihVOZoDxlVERwznkITwBGKE2tcZw0SZ0M22sKjPlfOJ7TImLzCKi4vWN9MXD0ET_z8UsBWXQOSPjtRTaXGG4pftSUqdfQJnqrgqjBrHKdPHMUseNbUpiM47ANWoajwVOdKXtQt3Day8isXM7yXIn7UVgaq1HUIFEbjtAfl1AUYZQJQyPgcDKuwJDuTya9rmzw8RYUF87g9VK6ZGf4tSqZq_mI7hro');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<p class="font-semibold">Learning Arabic: The Basics</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Seri 10 bagian untuk pemula.</p>
+</div>
+</div>
+<div class="group relative cursor-pointer overflow-hidden rounded-lg min-w-64 flex-1">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 transition-transform duration-300 group-hover:scale-105 aspect-video" data-alt="Seseorang membaca Al-Qur'an">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDolieaDMrVO47zaIJaiHE-xPUhKP20fVKI2eEysxoMXz9GaJ99kR0hsPdNWVcwbGGPxZsCk6lOz9JCAse0Votxyu07FFc-XoIZUquSxXcARgCfV8rYMEB_jutdmbfzKZUKXsqh6g4_kym-KPcbtqO0-ss0wjXKZZMrbh6V_NyF9IBSP_kHxXCln57msuYSyJ9yFu642He4j1LTLSBzTvY3jzFeUirziHraHtPQwBCp8H3bfU1LEiUakyw8AzRPnHofZCkvCIpqGmok');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<p class="font-semibold">Tajwid untuk Semua</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Kuasai seni tilawah.</p>
+</div>
+</div>
+<div class="group relative cursor-pointer overflow-hidden rounded-lg min-w-64 flex-1">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 transition-transform duration-300 group-hover:scale-105 aspect-video" data-alt="Orang-orang berkolaborasi dalam sebuah proyek">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgI3mZ9hNyrsyR4ttYRyU7QU4Ne3mWqAhT0BLwgc1OPZMbST9qqDH0vnkY6SlJT18OqQpz5B5Yec6jWBPFaOpDtf1HfbZiNg_9kyl5awFPFgNT4XlSLwLuMrwowk6lTPdhZ53-k_A1JRWYMHvdmWqIePZtHjAwFs6HGtQd3eTicYBC51ST1hbC7S8WzbuPWkWnafOrQozfvIyPsvSfDsqY1hjBnvwC-TkRZm5WUdnQMi5yr-jnMBH6xzyaXniIz41FqAZlQTag3GZF');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<p class="font-semibold">Fikih Kehidupan Sehari-hari</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Panduan praktis menghadapi tantangan modern.</p>
+</div>
+</div>
+<div class="group relative cursor-pointer overflow-hidden rounded-lg min-w-64 flex-1">
+<div class="relative w-full overflow-hidden rounded-lg bg-gray-200 transition-transform duration-300 group-hover:scale-105 aspect-video" data-alt="Linimasa peristiwa bersejarah di dinding">
+<div class="h-full w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAiL0pzW7NcPA6S-4tIsimI-ldslYd0gTOZWVXsCJvb0Y7vxNmZ9ObB6XrLEuyFq7Cs0i2MIW4TGmMkK2Z3KDoY2KnZflizsyoH8iUS4hdOANDQmcjHNJ-DIEo6CE3BPmsbL_qFuOg4FzxdgBRaaZhWNLHZmi1z5y0OPJ_518l7zCfvKQDCcHJ9heayLy90BdGq6Yn1w1ZsGl1vER2fig3UzXe8dvHROsgQPcrtMoAuZmGCFJBNp-oyuHxu9prhdh071lbCLnu3vn6m');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80">
+<span class="material-symbols-outlined text-3xl text-white">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<p class="font-semibold">Sejarah Para Nabi</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Kisah-kisah inspiratif penuh tuntunan.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="mt-12 text-center">
+<button class="rounded-full bg-primary px-8 py-3 font-bold text-white shadow-lg transition-transform hover:scale-105">
+                                Muat Lebih Banyak
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-4 py-12">
+<div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold text-text-light dark:text-text-dark">Kemenag TV</h1>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400">Menyajikan konten keagamaan yang mendalam dan menguatkan bagi bangsa. Sumber pengetahuan spiritual dan koneksi komunitas Anda.</p>
+</div>
+<div>
+<h3 class="font-bold">Tautan Cepat</h3>
+<nav class="mt-4 flex flex-col gap-2">
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">VOD</a>
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Blog</a>
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Tanya Jawab</a>
+<a class="text-sm text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">Acara Langsung</a>
+</nav>
+</div>
+<div>
+<h3 class="font-bold">Hubungi Kami</h3>
+<div class="mt-4 flex flex-col gap-2 text-sm text-gray-600 dark:text-gray-400">
+<p>Jl. Lapangan Banteng Barat No. 3-4, Jakarta Pusat</p>
+<p>Telepon: (021) 123-4567</p>
+<p>Email: contact@kemenag.go.id</p>
+</div>
+</div>
+<div>
+<h3 class="font-bold">Ikuti Kami</h3>
+<div class="mt-4 flex gap-4">
+<a class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.28C8.28,9.09 5.11,7.38 2.9,4.79C2.53,5.42 2.33,6.16 2.33,6.96C2.33,8.43 3.07,9.75 4.18,10.54C3.47,10.51 2.82,10.31 2.22,10V10.06C2.22,12.23 3.73,14.05 5.88,14.47C5.53,14.57 5.15,14.62 4.76,14.62C4.49,14.62 4.22,14.6 3.96,14.54C4.55,16.32 6.11,17.56 8.01,17.6C6.54,18.73 4.7,19.33 2.7,19.33C2.36,19.33 2.03,19.31 1.7,19.26C3.6,20.48 5.86,21.2 8.3,21.2C16,21.2 20.21,14.68 20.21,8.84C20.21,8.66 20.2,8.48 20.2,8.3C20.94,7.74 21.78,7.02 22.46,6Z"></path></svg>
+</a>
+<a class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M16.5,7.5A1.5,1.5 0 0,0 15,9A1.5,1.5 0 0,0 16.5,10.5A1.5,1.5 0 0,0 18,9A1.5,1.5 0 0,0 16.5,7.5Z"></path></svg>
+</a>
+<a class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.75 9.49,20.14 9.49,19.5C7,20 6.5,18.55 6.5,18.55C6.05,17.39 5.25,17.11 5.25,17.11C4.35,16.5 5.33,16.5 5.33,16.5C6.31,16.57 6.88,17.47 6.88,17.47C7.75,19 9.21,18.5 9.76,18.25C9.84,17.65 10.1,17.25 10.36,17C7.91,16.75 5.35,15.84 5.35,12.5C5.35,11.54 5.7,10.74 6.25,10.13C6.15,9.88 5.85,8.94 6.35,7.7C6.35,7.7 7.21,7.44 9.5,9C10.31,8.79 11.16,8.68 12,8.68C12.84,8.68 13.69,8.79 14.5,9C16.79,7.44 17.65,7.7 17.65,7.7C18.15,8.94 17.85,9.88 17.75,10.13C18.3,10.74 18.65,11.54 18.65,12.5C18.65,15.86 16.08,16.75 13.62,17C13.96,17.3 14.31,18 14.31,19C14.31,20.38 14.3,21.5 14.3,21.75C14.3,22.03 14.47,22.34 14.97,22.25C19.13,20.87 22,16.92 22,12A10,10 0 0,0 12,2Z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+<p>© 2024 Kementerian Agama Republik Indonesia. Hak cipta dilindungi.</p>
+</div>
+</div>
+</footer>
+</div>
+
+<script>
+  (function(){
+    const sidebar = document.getElementById('filters-sidebar');
+    const openBtn = document.getElementById('open-filters');
+    const closeBtn = document.getElementById('close-filters');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar(){
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    }
+    function closeSidebar(){
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    }
+
+    openBtn && openBtn.addEventListener('click', openSidebar);
+    closeBtn && closeBtn.addEventListener('click', closeSidebar);
+    overlay && overlay.addEventListener('click', closeSidebar);
+  })();
+
+  document.addEventListener("DOMContentLoaded", function () {
+  const currentPage = window.location.pathname.toLowerCase();
+  const links = document.querySelectorAll(".mobile-category-nav .pill");
+
+  // --- SET ACTIVE BASED ON CURRENT PAGE ---
+  links.forEach(link => {
+    const href = link.getAttribute("href").toLowerCase();
+    if (currentPage.includes(href.replace("/", ""))) {
+      link.classList.add("pill-active");
+    }
+  });
+
+  // --- SET ACTIVE WHEN CLICKED ---
+  links.forEach(link => {
+    link.addEventListener("click", function () {
+      // Hilangkan aktif dari semua pill
+      links.forEach(l => l.classList.remove("pill-active"));
+
+      // Aktifkan pill yang diklik
+      this.classList.add("pill-active");
+    });
+  });
+});
+
+</script>
+</body></html>
